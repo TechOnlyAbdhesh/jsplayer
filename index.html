@@ -1,0 +1,36 @@
+<script src="/player.js" type="text/javascript"></script>
+<div id="video-container" style="display:none;">
+    <div id="player"></div>
+    <br />
+    <button id="downloadBtn" style="padding: 10px 20px; cursor: pointer;">
+        Download Video
+    </button>
+</div>
+
+<script>
+    // 1. Get the URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const videoFile = urlParams.get('player'); // Looks for ?video=filename.mp4
+
+    // 2. Check if the video parameter exists
+    if (videoFile) {
+        // Show the container
+        document.getElementById('video-container').style.display = 'block';
+
+        // Initialize the player
+        var player = new Playerjs({
+            id: "player", 
+            file: videoFile
+        });
+
+        // 3. Set up the download button logic
+        document.getElementById('downloadBtn').onclick = function() {
+            const link = document.createElement('a');
+            link.href = videoFile;
+            link.download = videoFile;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+    }
+</script>
